@@ -4,48 +4,119 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
-:root{--bg:#f4f6fb;--card:#fff;--ink:#16213a;--mute:#6b7692;--line:#e3e8f2;--brand:#1f3a5f;--acc:#2f6fed;--ok:#12805c;--warn:#b7791f;--bad:#c53030}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,"Segoe UI",Arial,sans-serif}
-header{background:var(--brand);color:#fff;padding:16px 28px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
-header h1{margin:0;font-size:20px}header small{opacity:.75}
-.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.btn,button,select,input{font:inherit}.btn,button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer;text-decoration:none}
-button:hover,.btn:hover{border-color:var(--acc)}button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
-#drop{border:1.5px dashed #9db4e6;color:#dbe6ff;padding:7px 14px;border-radius:8px;cursor:pointer}#drop.over{background:#2f6fed55}
-main{padding:20px 28px;max-width:1500px;margin:auto}
-.filters{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:end;position:sticky;top:0;z-index:5}
-.filters label{display:flex;flex-direction:column;font-size:11px;color:var(--mute);gap:3px;text-transform:uppercase;letter-spacing:.04em}
-.filters select,.filters input{padding:6px 8px;border:1px solid var(--line);border-radius:8px;min-width:130px;background:#fff;color:var(--ink)}
-#notice{margin:10px 0;color:var(--warn);font-weight:600}#status{margin:8px 0;color:var(--mute);font-size:12px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.kpi .l{color:var(--mute);font-size:12px}.kpi .v{font-size:25px;font-weight:700}.up{color:var(--ok)}.dn{color:var(--bad)}.kpi canvas{height:38px!important;width:100%!important}
-h2{margin:26px 0 10px;font-size:16px;color:var(--brand)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto}.card h3{margin:0 0 8px;font-size:13px}.card .c{height:280px;position:relative}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-th:first-child,td:first-child,td.t,th.t{text-align:left}th{cursor:pointer;color:var(--mute);font-weight:600;position:sticky;top:0;background:#fff}
-.g{background:#e3f6ee;color:var(--ok);font-weight:600}.a{background:#fdf1d8;color:var(--warn);font-weight:600}.r{background:#fde4e4;color:var(--bad);font-weight:600}
+:root{
+  --bg:#f4f7fb;--surface:#fff;--ink:#17263d;--muted:#68788e;--line:#e1e8f0;
+  --brand:#183b5b;--accent:#2f6fed;--ok:#12805c;--warn:#9a6512;--bad:#b63838;
+  --shadow:0 8px 24px rgba(22,42,66,.055)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,"Segoe UI",Arial,sans-serif}
+button,select,input{font:inherit}
+button,.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 13px;border-radius:9px;cursor:pointer;text-decoration:none;transition:background .15s,border-color .15s,color .15s,transform .15s}
+button:hover,.btn:hover{border-color:#9bb8df;background:#f8faff}
+button:focus-visible,.btn:focus-visible,select:focus-visible,input:focus-visible,#drop:focus-visible{outline:3px solid #2f6fed55;outline-offset:2px}
+button.on{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 3px 8px #2f6fed33}
+header{background:radial-gradient(ellipse at 82% 0%,#ffffff18,transparent 36%),linear-gradient(120deg,#153653,#214b70);color:#fff;padding:28px 32px}
+.header-inner{max-width:1480px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.brand-kicker{margin:0 0 7px;color:#c5d9ec;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+header h1{margin:0;font-size:clamp(23px,3vw,31px);line-height:1.2;letter-spacing:-.025em}
+.header-summary{margin:8px 0 0;color:#d4e2ef;font-size:14px}
+#src{display:inline-flex;align-items:center;margin-top:12px;padding:4px 9px;border:1px solid #ffffff36;border-radius:999px;background:#ffffff12;color:#f2f7fb;font-size:12px}
+.tools{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap}
+.tools .btn,.tools button{font-size:13px;font-weight:600}
+#drop{border:1px dashed #b5cbe0;background:transparent;color:#f0f6fc;padding:9px 13px;border-radius:9px;cursor:pointer;font-size:13px}
+#drop:hover,#drop.over{border-color:#fff;background:#ffffff18}
+main{max-width:1480px;margin:auto;padding:28px 32px 48px}
+.filters{position:sticky;top:12px;z-index:5;padding:18px 20px 20px;border:1px solid var(--line);border-radius:16px;background:#ffffffed;box-shadow:var(--shadow);backdrop-filter:blur(12px)}
+.filter-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.filter-heading h2{margin:0;color:var(--ink);font-size:15px;letter-spacing:-.01em}
+.filter-heading p{margin:3px 0 0;color:var(--muted);font-size:12px}
+#clear{padding:7px 11px;color:var(--muted);font-size:12px}
+.filter-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.filters label,.preset-control{display:flex;min-width:0;flex-direction:column;justify-content:flex-end;gap:6px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.filters select,.filters input{width:100%;min-width:0;height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font-size:13px;letter-spacing:normal}
+.filters select:hover,.filters input:hover{border-color:#b9c9dd}
+.preset-control{grid-column:span 2}
+.preset-group{display:flex;gap:6px}
+.preset-group button{min-height:40px;padding:7px 11px;font-size:12px;letter-spacing:normal;text-transform:none;white-space:nowrap}
+#notice{margin:14px 2px;padding:10px 12px;border:1px solid #f0d8a6;border-radius:9px;background:#fff8e9;color:var(--warn);font-weight:600}
+#status{margin:12px 2px;color:var(--muted);font-size:12px}
+#notice:empty,#status:empty{display:none}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin:20px 0 28px}
+.kpi{min-width:0;padding:16px 17px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s}
+.kpi:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(22,42,66,.09)}
+.kpi .l{color:var(--muted);font-size:12px;font-weight:600}
+.kpi .v{margin-top:4px;font-size:clamp(22px,2vw,27px);font-weight:750;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.up{color:var(--ok)}.dn{color:var(--bad)}
+.kpi .up,.kpi .dn{font-size:12px;font-weight:600}
+.kpi canvas{height:36px!important;width:100%!important;margin-top:5px}
+h2{margin:30px 0 13px;color:var(--brand);font-size:19px;letter-spacing:-.025em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.section-card{margin-top:16px}
+.card{min-width:0;overflow:auto;padding:17px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
+.card h3{margin:0 0 12px;color:#30465f;font-size:13px;font-weight:650;letter-spacing:.005em}
+.card .c{height:280px;position:relative}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,td.t,th.t{text-align:left}
+th{position:sticky;top:0;background:#f7f9fc;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+th[data-k]{cursor:pointer}
+th[data-k]:hover{color:var(--accent)}
+tbody tr:hover{background:#f7faff}
+tbody tr:last-child td{border-bottom:0}
+.g,.a,.r{border-radius:5px;font-weight:650}
+.g{background:#e5f5ee;color:var(--ok)}.a{background:#fff4dc;color:var(--warn)}.r{background:#fdeaea;color:var(--bad)}
+@media(max-width:1000px){
+  .filter-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .preset-control{grid-column:span 2}
+}
+@media(max-width:1200px){
+  .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  header{padding:24px 20px}
+  .header-inner{align-items:flex-start;flex-direction:column;gap:20px}
+  .tools{justify-content:flex-start}
+  main{padding:20px 18px 36px}
+  .filters{position:static;padding:16px}
+  .filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .preset-control{grid-column:1/-1}
+  .channel-filter{grid-column:1/-1}
+  .grid{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .filter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .preset-control{grid-column:1/-1}
+  .preset-group button{flex:1;padding-inline:7px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kpi{padding:13px}
+  .kpi .v{font-size:21px}
+  .card{padding:14px}
+  .card .c{height:240px}
+}
 </style></head><body>
-<header><div><h1>APU University – Executive Dashboard</h1><small>Enrolment · Sales · Marketing &nbsp;|&nbsp; <span id="src">Demo data</span></small></div>
-<div class="tools"><div id="drop">⬆ Drop .xlsx / .csv here or click</div><input id="file" type="file" accept=".xlsx,.xls,.csv" multiple hidden>
-<a class="btn" href="APU_University_Synthetic_Data.xlsx" download>Download Template</a><button id="reset">Reset to Demo Data</button></div></header>
+<header><div class="header-inner"><div class="brand"><div class="brand-kicker">APU · Institutional Performance</div><h1>APU University – Executive Dashboard</h1><p class="header-summary">Enrolment, sales and marketing performance at a glance.</p><span id="src">Demo data</span></div>
+<div class="tools"><button id="drop" type="button">↑ Drop .xlsx / .csv here or click</button><input id="file" type="file" accept=".xlsx,.xls,.csv" multiple hidden>
+<a class="btn" href="APU_University_Synthetic_Data.xlsx" download>Download Template</a><button id="reset">Reset to Demo Data</button></div></div></header>
 <main>
-<div class="filters">
+<section class="filters" aria-label="Dashboard filters">
+<div class="filter-heading"><div><h2>Refine your view</h2><p>Choose a reporting period and segment.</p></div><button id="clear">Clear filters</button></div>
+<div class="filter-grid">
 <label>From<input type="month" id="from"></label><label>To<input type="month" id="to"></label>
-<div style="display:flex;gap:6px"><button data-p="year">Latest Year</button><button data-p="12" class="on">Last 12 Months</button><button data-p="all">All Time</button></div>
+<div class="preset-control"><span>Date range</span><div class="preset-group" role="group" aria-label="Date range presets"><button data-p="year">Latest Year</button><button data-p="12" class="on">Last 12 Months</button><button data-p="all">All Time</button></div></div>
 <label>Faculty<select id="faculty"></select></label><label>Level<select id="level"></select></label><label>Delivery<select id="delivery"></select></label>
-<label>Team<select id="team"></select></label><label>Channel<select id="channel"></select></label><button id="clear">Clear Filters</button></div>
+<label>Team<select id="team"></select></label><label class="channel-filter">Channel<select id="channel"></select></label></div>
+</section>
 <div id="status"></div><div id="notice"></div>
 <div class="kpis" id="kpis"></div>
 <h2>Enrolment Analytics</h2>
 <div class="grid"><div class="card"><h3>Enrolment vs Target by Intake</h3><div class="c"><canvas id="cIntake"></canvas></div></div>
 <div class="card"><h3>Admissions Funnel</h3><div class="c"><canvas id="cFunnel"></canvas></div></div></div>
-<div class="card" style="margin-top:14px"><h3>Programs (click headers to sort)</h3><div id="tProg"></div></div>
+<div class="card section-card"><h3>Programs · click a column heading to sort</h3><div id="tProg"></div></div>
 <h2>Sales &amp; Marketing</h2>
 <div class="grid"><div class="card"><h3>Monthly Enrolments vs Target (Sales)</h3><div class="c"><canvas id="cMonthly"></canvas></div></div>
 <div class="card"><h3>Team Comparison – click a bar to filter</h3><div class="c"><canvas id="cTeam"></canvas></div></div></div>
-<div class="grid" style="margin-top:14px"><div class="card"><h3>Rep Leaderboard</h3><div id="tRep"></div></div>
+<div class="grid section-card"><div class="card"><h3>Rep Leaderboard</h3><div id="tRep"></div></div>
 <div class="card"><h3>Channel Efficiency</h3><div id="tChan"></div></div></div>
 </main>
 <script src="data.js"></script><script src="app.js"></script></body></html>
