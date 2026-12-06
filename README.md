@@ -12,3 +12,9 @@ The included GitHub Actions workflow deploys the site from the `main` branch whe
 4. Open the published URL shown in the workflow run or under **Settings → Pages**.
 
 The dashboard uses Chart.js and SheetJS from public CDNs, so those libraries require an internet connection.
+
+## Deploy with Vercel
+
+The project is also connected to Vercel and deploys automatically when changes are pushed to `main`.
+
+Live site: <https://apu-dashboard.vercel.app/>
