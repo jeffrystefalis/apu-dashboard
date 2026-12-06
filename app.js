@@ -81,7 +81,11 @@ function render() {
   const prog = [...group(E, r => r.program)].map(([p, v]) => ({ program: p, level: v[0].level, apps: sum(v, 'apps'), enrolled: sum(v, 'enrolled'), target: sum(v, 'target'), ach: div(sum(v, 'enrolled'), sum(v, 'target')), revenue: sum(v, 'revenue') }));
   table('tProg', [{ k: 'program', l: 'Program', t: 1 }, { k: 'level', l: 'Level', t: 1 }, { k: 'apps', l: 'Applications', f: fmt }, { k: 'enrolled', l: 'Enrolled', f: fmt }, { k: 'target', l: 'Target', f: fmt }, { k: 'ach', l: 'Achievement', f: v => pct(v), cls: achCls }, { k: 'revenue', l: 'Revenue', f: money }], prog, 'enrolled');
   const gm = [...group(S, r => r.m)].sort();
-  chart('cMonthly', { data: { labels: gm.map(x => lab(x[0])), datasets: [{ type: 'bar', label: 'Enrolments', data: gm.map(x => sum(x[1], 'enrol')), backgroundColor: '#2f6fed' }, { type: 'line', label: 'Target', data: gm.map(x => sum(x[1], 'target')), borderColor: '#e08a1e', backgroundColor: '#e08a1e', tension: .25 }] }, options: { plugins: { tooltip: TIP } } });
+  const monthlySales = gm.map(([month, rows]) => ({ month, enrol: sum(rows, 'enrol'), target: sum(rows, 'target') }));
+  chart('cMonthly', { data: { labels: monthlySales.map(r => lab(r.month)), datasets: [
+    { type: 'bar', label: 'Enrolments', data: monthlySales.map(r => r.enrol), backgroundColor: '#2f6fed', order: 2, xAxisID: 'x', yAxisID: 'y' },
+    { type: 'line', label: 'Target', data: monthlySales.map(r => r.target), borderColor: '#e08a1e', backgroundColor: '#e08a1e', borderWidth: 3, pointRadius: 3, pointHoverRadius: 5, tension: .25, order: 1, xAxisID: 'x', yAxisID: 'y' }
+  ] }, options: { plugins: { tooltip: TIP, legend: { labels: { sort: (a, b) => a.datasetIndex - b.datasetIndex } } } } });
   const gt = [...group(fS(D.sales, F.from, F.to).length || !F.team ? R(D.sales, F.from, F.to) : [], r => r.team)].sort().map(([t, v]) => ({ t, e: sum(v, 'enrol'), tg: sum(v, 'target') }));
   chart('cTeam', { type: 'bar', data: { labels: gt.map(x => x.t), datasets: [{ label: 'Enrolments', data: gt.map(x => x.e), backgroundColor: gt.map(x => !F.team || x.t === F.team ? '#2f6fed' : '#c9d6f3') }, { label: 'Target', data: gt.map(x => x.tg), backgroundColor: '#e7ebf5' }] },
     options: { plugins: { tooltip: { callbacks: { label: c => `${c.dataset.label}: ${fmt(c.parsed.y)}`, afterBody: it => 'Achievement: ' + pct(div(gt[it[0].dataIndex].e, gt[it[0].dataIndex].tg)) } } },
