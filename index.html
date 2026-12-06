@@ -22,10 +22,24 @@ header{background:radial-gradient(ellipse at 82% 0%,#ffffff18,transparent 36%),l
 header h1{margin:0;font-size:clamp(23px,3vw,31px);line-height:1.2;letter-spacing:-.025em}
 .header-summary{margin:8px 0 0;color:#d4e2ef;font-size:14px}
 #src{display:inline-flex;align-items:center;margin-top:12px;padding:4px 9px;border:1px solid #ffffff36;border-radius:999px;background:#ffffff12;color:#f2f7fb;font-size:12px}
-.tools{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap}
+.header-badge{display:flex;align-items:center;gap:13px;padding:13px 16px;border:1px solid #ffffff35;border-radius:14px;background:#ffffff12}
+.header-badge-mark{display:grid;width:52px;height:52px;place-items:center;border:1px solid #ffffff70;border-radius:15px;background:#ffffff16;color:#fff;font-size:17px;font-weight:800;letter-spacing:-.04em}
+.header-badge-copy{display:flex;flex-direction:column;gap:3px}
+.header-badge-copy span{color:#c5d9ec;font-size:10px;font-weight:700;letter-spacing:.13em}
+.header-badge-copy strong{font-size:14px;font-weight:650}
+.tools{display:flex;align-items:center;justify-content:flex-start;gap:9px;flex-wrap:wrap}
 .tools .btn,.tools button{font-size:13px;font-weight:600}
-#drop{border:1px dashed #b5cbe0;background:transparent;color:#f0f6fc;padding:9px 13px;border-radius:9px;cursor:pointer;font-size:13px}
-#drop:hover,#drop.over{border-color:#fff;background:#ffffff18}
+#drop{border:1px dashed #9bb5d2;background:#f6f9fd;color:var(--brand);padding:9px 13px;border-radius:9px;cursor:pointer;font-size:13px}
+#drop:hover,#drop.over{border-color:var(--accent);background:#edf4ff}
+.data-tools{margin:18px 0 2px;border:1px solid var(--line);border-radius:13px;background:var(--surface);box-shadow:0 4px 14px rgba(22,42,66,.035)}
+.data-tools summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 16px;cursor:pointer;list-style:none;color:var(--ink);font-size:13px;font-weight:650}
+.data-tools summary::-webkit-details-marker{display:none}
+.data-tools summary::after{content:"+";display:grid;width:25px;height:25px;flex:0 0 25px;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--muted);font-size:16px;font-weight:400}
+.data-tools[open] summary{border-bottom:1px solid var(--line)}
+.data-tools[open] summary::after{content:"−"}
+.data-tools-caption{margin-left:auto;color:var(--muted);font-size:12px;font-weight:400}
+.data-tools .tools{padding:14px 16px}
+.data-tools-note{margin:0;padding:0 16px 14px;color:var(--muted);font-size:12px}
 main{max-width:1480px;margin:auto;padding:28px 32px 48px}
 .filters{position:sticky;top:12px;z-index:5;padding:18px 20px 20px;border:1px solid var(--line);border-radius:16px;background:#ffffffed;box-shadow:var(--shadow);backdrop-filter:blur(12px)}
 .filter-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
@@ -76,6 +90,7 @@ tbody tr:last-child td{border-bottom:0}
 @media(max-width:760px){
   header{padding:24px 20px}
   .header-inner{align-items:flex-start;flex-direction:column;gap:20px}
+  .header-badge{display:none}
   .tools{justify-content:flex-start}
   main{padding:20px 18px 36px}
   .filters{position:static;padding:16px}
@@ -88,6 +103,7 @@ tbody tr:last-child td{border-bottom:0}
   .filter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .preset-control{grid-column:1/-1}
   .preset-group button{flex:1;padding-inline:7px}
+  .data-tools-caption{display:none}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .kpi{padding:13px}
   .kpi .v{font-size:21px}
@@ -96,8 +112,7 @@ tbody tr:last-child td{border-bottom:0}
 }
 </style></head><body>
 <header><div class="header-inner"><div class="brand"><div class="brand-kicker">APU · Institutional Performance</div><h1>APU University – Executive Dashboard</h1><p class="header-summary">Enrolment, sales and marketing performance at a glance.</p><span id="src">Demo data</span></div>
-<div class="tools"><button id="drop" type="button">↑ Drop .xlsx / .csv here or click</button><input id="file" type="file" accept=".xlsx,.xls,.csv" multiple hidden>
-<a class="btn" href="APU_University_Synthetic_Data.xlsx" download>Download Template</a><button id="reset">Reset to Demo Data</button></div></div></header>
+<div class="header-badge" aria-hidden="true"><div class="header-badge-mark">APU</div><div class="header-badge-copy"><span>ACADEMIC INTELLIGENCE</span><strong>Executive overview</strong></div></div></div></header>
 <main>
 <section class="filters" aria-label="Dashboard filters">
 <div class="filter-heading"><div><h2>Refine your view</h2><p>Choose a reporting period and segment.</p></div><button id="clear">Clear filters</button></div>
@@ -107,6 +122,10 @@ tbody tr:last-child td{border-bottom:0}
 <label>Faculty<select id="faculty"></select></label><label>Level<select id="level"></select></label><label>Delivery<select id="delivery"></select></label>
 <label>Team<select id="team"></select></label><label class="channel-filter">Channel<select id="channel"></select></label></div>
 </section>
+<details class="data-tools"><summary><span>Data tools</span><span class="data-tools-caption">Optional · upload or restore demo data</span></summary>
+<div class="tools"><button id="drop" type="button">↑ Upload .xlsx / .csv</button><input id="file" type="file" accept=".xlsx,.xls,.csv" multiple hidden>
+<a class="btn" href="APU_University_Synthetic_Data.xlsx" download>Download template</a><button id="reset">Reset to demo data</button></div>
+<p class="data-tools-note">Uploaded files are processed in this browser and are not sent to a server.</p></details>
 <div id="status"></div><div id="notice"></div>
 <div class="kpis" id="kpis"></div>
 <h2>Enrolment Analytics</h2>
