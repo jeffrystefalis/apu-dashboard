@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APU University – Executive Dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#16213a;--mute:#6b7692;--line:#e3e8f2;--brand:#1f3a5f;--acc:#2f6fed;--ok:#12805c;--warn:#b7791f;--bad:#c53030}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,"Segoe UI",Arial,sans-serif}
+header{background:var(--brand);color:#fff;padding:16px 28px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:20px}header small{opacity:.75}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn,button,select,input{font:inherit}.btn,button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer;text-decoration:none}
+button:hover,.btn:hover{border-color:var(--acc)}button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+#drop{border:1.5px dashed #9db4e6;color:#dbe6ff;padding:7px 14px;border-radius:8px;cursor:pointer}#drop.over{background:#2f6fed55}
+main{padding:20px 28px;max-width:1500px;margin:auto}
+.filters{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:end;position:sticky;top:0;z-index:5}
+.filters label{display:flex;flex-direction:column;font-size:11px;color:var(--mute);gap:3px;text-transform:uppercase;letter-spacing:.04em}
+.filters select,.filters input{padding:6px 8px;border:1px solid var(--line);border-radius:8px;min-width:130px;background:#fff;color:var(--ink)}
+#notice{margin:10px 0;color:var(--warn);font-weight:600}#status{margin:8px 0;color:var(--mute);font-size:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi .l{color:var(--mute);font-size:12px}.kpi .v{font-size:25px;font-weight:700}.up{color:var(--ok)}.dn{color:var(--bad)}.kpi canvas{height:38px!important;width:100%!important}
+h2{margin:26px 0 10px;font-size:16px;color:var(--brand)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto}.card h3{margin:0 0 8px;font-size:13px}.card .c{height:280px;position:relative}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,td.t,th.t{text-align:left}th{cursor:pointer;color:var(--mute);font-weight:600;position:sticky;top:0;background:#fff}
+.g{background:#e3f6ee;color:var(--ok);font-weight:600}.a{background:#fdf1d8;color:var(--warn);font-weight:600}.r{background:#fde4e4;color:var(--bad);font-weight:600}
+</style></head><body>
+<header><div><h1>APU University – Executive Dashboard</h1><small>Enrolment · Sales · Marketing &nbsp;|&nbsp; <span id="src">Demo data</span></small></div>
+<div class="tools"><div id="drop">⬆ Drop .xlsx / .csv here or click</div><input id="file" type="file" accept=".xlsx,.xls,.csv" multiple hidden>
+<a class="btn" href="APU_University_Synthetic_Data.xlsx" download>Download Template</a><button id="reset">Reset to Demo Data</button></div></header>
+<main>
+<div class="filters">
+<label>From<input type="month" id="from"></label><label>To<input type="month" id="to"></label>
+<div style="display:flex;gap:6px"><button data-p="year">Latest Year</button><button data-p="12" class="on">Last 12 Months</button><button data-p="all">All Time</button></div>
+<label>Faculty<select id="faculty"></select></label><label>Level<select id="level"></select></label><label>Delivery<select id="delivery"></select></label>
+<label>Team<select id="team"></select></label><label>Channel<select id="channel"></select></label><button id="clear">Clear Filters</button></div>
+<div id="status"></div><div id="notice"></div>
+<div class="kpis" id="kpis"></div>
+<h2>Enrolment Analytics</h2>
+<div class="grid"><div class="card"><h3>Enrolment vs Target by Intake</h3><div class="c"><canvas id="cIntake"></canvas></div></div>
+<div class="card"><h3>Admissions Funnel</h3><div class="c"><canvas id="cFunnel"></canvas></div></div></div>
+<div class="card" style="margin-top:14px"><h3>Programs (click headers to sort)</h3><div id="tProg"></div></div>
+<h2>Sales &amp; Marketing</h2>
+<div class="grid"><div class="card"><h3>Monthly Enrolments vs Target (Sales)</h3><div class="c"><canvas id="cMonthly"></canvas></div></div>
+<div class="card"><h3>Team Comparison – click a bar to filter</h3><div class="c"><canvas id="cTeam"></canvas></div></div></div>
+<div class="grid" style="margin-top:14px"><div class="card"><h3>Rep Leaderboard</h3><div id="tRep"></div></div>
+<div class="card"><h3>Channel Efficiency</h3><div id="tChan"></div></div></div>
+</main>
+<script src="data.js"></script><script src="app.js"></script></body></html>
